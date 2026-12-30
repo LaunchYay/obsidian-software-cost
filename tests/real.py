@@ -10,7 +10,7 @@ own.mkdir(parents=True)
 for f in ('main.js', 'manifest.json', 'styles.css'):
     shutil.copy(ROOT / f, own)
 (vault / '.obsidian/community-plugins.json').write_text('["software-cost"]')
-NOTE = '# Our tools\n\nWhat we pay for, and what it would cost us today.\n\n```software-cost\npeople: 5\n- Calendly\n- Pipedrive\n- Zoho Books: 1\n- Zoho\n- No Such Tool\n```\n'
+NOTE = 'What we pay for, and what it would cost us today.\n\n```software-cost\npeople: 5\n- Calendly\n- Pipedrive\n- Zoho Books: 1\n- Zoho\n- No Such Tool\n```\n'
 (vault / 'Our tools.md').write_text(NOTE)
 (vault / 'Empty.md').write_text('')
 config = work / 'config'
@@ -49,7 +49,7 @@ try:
         print(before)
         assert before.count('Not looked up yet') == 5 and 'Look up prices' in before
         page.screenshot(path=str(out / '1-before.png'))
-        block().get_by_role('button').click()
+        block().locator('button').click()
         page.wait_for_function("document.querySelector('.workspace-leaf.mod-active .software-cost button').innerText === 'Look up again'", timeout=60000)
         after = block().inner_text()
         print(after)
