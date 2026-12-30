@@ -42,7 +42,7 @@ try:
             page.wait_for_timeout(1500)
 
         def block():
-            return page.locator('.workspace-leaf.mod-active .software-cost').first
+            return page.locator('.workspace-leaf.mod-active .software-cost:visible').first
 
         read('Our tools.md', 'preview')
         before = block().inner_text()
@@ -50,7 +50,7 @@ try:
         assert before.count('Not looked up yet') == 5 and 'Look up prices' in before
         page.screenshot(path=str(out / '1-before.png'))
         block().locator('button').click()
-        page.wait_for_function("document.querySelector('.workspace-leaf.mod-active .software-cost button').innerText === 'Look up again'", timeout=60000)
+        block().locator('button', has_text='Look up again').wait_for(timeout=60000)
         after = block().inner_text()
         print(after)
         assert 'Which one? Write' in after and 'We have no price for this one' in after and re.search(r'Together \$[\d,.]+ a month', after) and 'without 2 of 5' in after
@@ -93,7 +93,9 @@ try:
         page.wait_for_timeout(5000)
         page = next(p for p in browser.contexts[0].pages if 'obsidian' in p.url)
         page.set_viewport_size({'width': 390, 'height': 780})
-        page.wait_for_timeout(2500)
+        page.wait_for_function('window.app && app.workspace && app.workspace.layoutReady', timeout=60000)
+        read('Our tools.md', 'preview')
+        assert 'Together' in block().inner_text()
         page.screenshot(path=str(out / '4-phone.png'))
         print('all fine')
 finally:
