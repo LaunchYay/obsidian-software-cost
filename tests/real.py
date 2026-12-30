@@ -53,7 +53,7 @@ try:
         block().locator('button', has_text='Look up again').wait_for(timeout=60000)
         after = block().inner_text()
         print(after)
-        assert 'Which one? Write' in after and 'We have no price for this one' in after and re.search(r'Together \$[\d,.]+ a month', after) and 'without 2 of 5' in after
+        assert 'Write which one: Bigin' in after and 'We have no price for this one' in after and re.search(r'Together \$[\d,.]+ a month', after) and 'without 2 of 5' in after
         links = block().locator('a').evaluate_all('l => l.map(a => a.href)')
         assert any(l.startswith('https://skiptherest.com/tools/') for l in links) and any('skiptherest' not in l for l in links), links
         page.screenshot(path=str(out / '2-after.png'))
