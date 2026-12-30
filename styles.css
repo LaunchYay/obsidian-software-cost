@@ -1,0 +1,21 @@
+.software-cost table {
+	width: 100%;
+	margin: 0;
+}
+
+.software-cost-foot {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--size-4-2);
+	margin-top: var(--size-4-2);
+}
+
+.software-cost-foot button {
+	margin-inline-start: auto;
+}
+
+.software-cost-small {
+	color: var(--text-muted);
+	font-size: var(--font-ui-smaller);
+}

@@ -1,0 +1,10 @@
+{
+	"id": "software-cost",
+	"name": "Software Cost",
+	"version": "1.0.0",
+	"minAppVersion": "1.5.0",
+	"description": "List the online tools your team uses in a note and see what they cost for that many people, with a link to the maker's own price page and the day the price was seen.",
+	"author": "Skip The Rest",
+	"authorUrl": "https://skiptherest.com",
+	"isDesktopOnly": false
+}
