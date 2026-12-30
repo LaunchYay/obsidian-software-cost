@@ -29,7 +29,8 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           sudo apt-get update -q && sudo apt-get install -yq xvfb libfuse2t64 libgtk-3-0t64 libnss3 libasound2t64 libgbm1
-          gh release download --repo obsidianmd/obsidian-releases --pattern 'Obsidian-*[0-9].AppImage' --output obsidian.AppImage
+          version=$(gh release view --repo obsidianmd/obsidian-releases --json tagName --jq '.tagName | ltrimstr("v")')
+          gh release download --repo obsidianmd/obsidian-releases --pattern "Obsidian-$version.AppImage" --output obsidian.AppImage
           chmod +x obsidian.AppImage && ./obsidian.AppImage --appimage-extract > /dev/null
           pip install -q playwright
           xvfb-run -a -s '-screen 0 1280x900x24' python tests/real.py ./squashfs-root/obsidian
