@@ -1,6 +1,6 @@
 # Software Cost, for Obsidian
 
-List the online tools your team uses in a note. The plugin shows what each one costs for that many people today, which plan that is, what they cost together, and the maker's own page the price stands on.
+List the online tools your team uses in a note. The plugin shows what each one costs for that many people today, which plan that is, what they cost together, and the maker's own page the price stands on. The plugin is made by [Skip The Rest](https://skiptherest.com), a site that compares software, and the prices are ours: read from the makers' pages, each with the day it was seen.
 
 ## How to use it
 
