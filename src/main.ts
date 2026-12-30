@@ -121,9 +121,7 @@ class CostBlock extends MarkdownRenderChild {
 			if (more) cost.createDiv({ text: more, cls: 'software-cost-small' });
 			if (answer.maker) {
 				const seen = cost.createDiv({ cls: 'software-cost-small' });
-				seen.appendText('Seen at ');
-				seen.createEl('a', { text: 'the maker', href: answer.maker, cls: 'external-link' });
-				if (answer.seen) seen.appendText(` on ${answer.seen}`);
+				seen.createEl('a', { text: answer.seen ? `Price seen on ${answer.seen}` : 'Price page', href: answer.maker, cls: 'external-link' });
 			}
 		}
 	}
