@@ -97,7 +97,7 @@ class CostBlock extends MarkdownRenderChild {
 
 		const table = el.createEl('table');
 		const head = table.createTHead().insertRow();
-		for (const text of ['Tool', 'People', 'Cost', 'Price seen']) head.createEl('th', { text });
+		for (const text of ['Tool', 'People', 'Cost']) head.createEl('th', { text });
 		const body = table.createTBody();
 		const answers = this.lines.map((line) => this.plugin.answerTo(line));
 		this.lines.forEach((line, i) => this.drawRow(body.insertRow(), line, answers[i]));
@@ -113,16 +113,19 @@ class CostBlock extends MarkdownRenderChild {
 
 		const cost = row.insertCell();
 		if (!answer) cost.createSpan({ text: 'Not looked up yet', cls: 'software-cost-small' });
-		else if (answer.choices) cost.setText(`Which one? Write ${answer.choices.join(' or ')}.`);
+		else if (answer.choices) cost.setText(`Write which one: ${answer.choices.join(', ')}.`);
 		else if (answer.unknown) cost.createSpan({ text: 'We have no price for this one', cls: 'software-cost-small' });
 		else {
 			cost.setText(answer.says ?? 'No price found for this many people');
 			const more = answer.says ? answer.plan && `Plan: ${answer.plan}` : answer.how;
 			if (more) cost.createDiv({ text: more, cls: 'software-cost-small' });
+			if (answer.maker) {
+				const seen = cost.createDiv({ cls: 'software-cost-small' });
+				seen.appendText('Seen at ');
+				seen.createEl('a', { text: 'the maker', href: answer.maker, cls: 'external-link' });
+				if (answer.seen) seen.appendText(` on ${answer.seen}`);
+			}
 		}
-
-		const seen = row.insertCell();
-		if (answer?.maker) seen.createEl('a', { text: answer.seen ?? 'Maker\u2019s page', href: answer.maker, cls: 'external-link' });
 	}
 
 	private drawFoot(foot: HTMLElement, answers: (Answer | undefined)[]): void {
