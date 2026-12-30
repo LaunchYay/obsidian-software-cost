@@ -2,8 +2,6 @@
 
 List the online tools your team uses in a note. The plugin shows what each one costs for that many people today, which plan that is, what they cost together, and the maker's own page the price stands on.
 
-![A note with five tools: the plan and price of each for five people, and the sum of them](docs/software-cost.png)
-
 ## How to use it
 
 Run the command **Insert a list of tools**, or write a block yourself:
